@@ -1,0 +1,13 @@
+product_id,product_name,category,unit_price,selection_weight
+P001,iPhone 16,iPhone,79999,22
+P002,iPhone 16 Plus,iPhone,89999,18
+P003,iPhone 16 Pro,iPhone,134999,16
+P004,iPhone 16 Pro Max,iPhone,159999,14
+P005,iPad Air,iPad,59999,8
+P006,iPad Pro,iPad,89999,7
+P007,MacBook Air M4,MacBook,99999,5
+P008,MacBook Pro M4,MacBook,159999,4
+P009,AirPods 4,Audio,24999,12
+P010,AirPods Pro 2,Audio,24999,8
+P011,Apple Watch Series 10,Watch,41999,9
+P012,Apple Watch Ultra 2,Watch,89999,6
