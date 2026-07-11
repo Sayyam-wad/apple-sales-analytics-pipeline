@@ -20,12 +20,22 @@ with DAG(
 
     load_to_postgres = BashOperator(
         task_id="load_to_postgres",
-        bash_command='echo "Loading CSVs into PostgreSQL"',
+        bash_command="cd /opt/airflow/project && python -m scripts.load_to_postgres",
+    )
+
+    verify_raw_tables = BashOperator(
+        task_id="verify_raw_tables",
+        bash_command="cd /opt/airflow/project && python -m scripts.verify_raw_tables",
     )
 
     run_dbt_models = BashOperator(
         task_id="run_dbt_models",
-        bash_command='echo "Running dbt models"',
+        bash_command="cd /opt/airflow/project/dbt && dbt build --project-dir . --profiles-dir .",
+    )
+
+    verify_dbt_models = BashOperator(
+        task_id="verify_dbt_models",
+        bash_command="cd /opt/airflow/project && python -m scripts.verify_dbt_models",
     )
 
     refresh_superset = BashOperator(
@@ -33,4 +43,4 @@ with DAG(
         bash_command='echo "Refreshing Superset"',
     )
 
-    generate_sales_data >> load_to_postgres >> run_dbt_models >> refresh_superset
+    generate_sales_data >> load_to_postgres >> verify_raw_tables >> run_dbt_models >> verify_dbt_models >> refresh_superset

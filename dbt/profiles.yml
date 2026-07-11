@@ -1,0 +1,14 @@
+apple_sales:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: postgres
+      port: 5432
+      user: postgres
+      password: postgres
+      dbname: apple_sales
+      schema: public
+      threads: 4
+      keepalives_idle: 0
+      search_path: public
